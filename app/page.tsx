@@ -4,6 +4,8 @@ import { useInput, useTextArea } from "../input";
 import { useState } from "react";
 
 export default function Home() {
+  const inputClasses =
+    "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline";
   const [title, Title] = useInput("text");
   const [description, Description] = useInput("text");
   const [language, Language] = useInput("text");
@@ -31,7 +33,7 @@ export default function Home() {
       if (response.status !== 201) return setRes(await response.text());
 
       const { id } = await response.json();
-      if (id) return setRes(`Paste with id ${id} created. ${window.location}paste/${id}`);
+      if (id) return location.assign(`/paste/${id}`);
       return setRes(await response.text());
     } catch (err: any) {
       setRes(err.message);
@@ -40,18 +42,52 @@ export default function Home() {
 
   return (
     <div>
-      <h1>New Paste</h1>
-      <hr />
-      title: {Title}
-      <br />
-      description: {Description}
-      <br />
-      language: {Language}
-      <br />
-      content: {Content}
-      <br />
-      <button onClick={create}>Create</button>
-      <h3>{res}</h3>
+      <div className="flex justify-center">
+        <div className="w-full max-w-xl">
+          <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Title
+              </label>
+              {Title}
+            </div>
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Description
+              </label>
+              {Description}
+            </div>
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Language
+              </label>
+              {Language}
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Content
+              </label>
+              {Content}
+            </div>
+            <div className="flex items-center justify-between">
+              <button
+                onClick={create}
+                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="button"
+              >
+                Create
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div className="rounded-b-lg bg-gray-800 ">
+        <pre className="scrollbar-none m-0 p-0 language-html">
+          <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+            {res}
+          </code>
+        </pre>
+      </div>
     </div>
   );
 }

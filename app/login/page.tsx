@@ -3,8 +3,8 @@ import { useState } from "react";
 import { useInput } from "../../input";
 
 export default function Login() {
-  const [email, Email] = useInput("text");
-  const [password, Password] = useInput("text");
+  const [email, Email] = useInput("email");
+  const [password, Password] = useInput("password");
   const [res, setRes] = useState("");
 
   const login = async (e: any) => {
@@ -26,23 +26,47 @@ export default function Login() {
 
       const { access_token } = await response.json();
       localStorage.setItem("access_token", access_token);
-      if (access_token) return setRes("Success");
+      if (access_token) return location.assign("/");
     } catch (err: any) {
       setRes(err.message);
     }
   };
   return (
     <div>
-      <h1>Login</h1>
-      <hr />
-      <form>
-        email: {Email}
-        <br />
-        password: {Password}
-        <br />
-        <button onClick={login}>Go</button>
-      </form>
-      <h3>{res}</h3>
+      <div className="flex justify-center">
+        <div className="w-full max-w-xs">
+          <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Email
+              </label>
+              {Email}
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Password
+              </label>
+              {Password}
+            </div>
+            <div className="flex items-center justify-between">
+              <button
+                onClick={login}
+                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="button"
+              >
+                Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div className="rounded-b-lg bg-gray-800 ">
+        <pre className="scrollbar-none m-0 p-0 language-html">
+          <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+            {res}
+          </code>
+        </pre>
+      </div>
     </div>
   );
 }

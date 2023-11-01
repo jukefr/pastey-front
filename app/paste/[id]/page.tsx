@@ -11,8 +11,8 @@ export default function Login({ params }: { params: { id: string } }) {
   const [res, setRes] = useState("");
 
   useEffect(() => {
-    getPaste()
-  }, [])
+    getPaste();
+  }, []);
 
   const edit = async (e: any) => {
     e.preventDefault();
@@ -79,33 +79,78 @@ ${content}`);
 
       if (response.status !== 204) return setRes(await response.text());
 
-      return location.assign('/')
+      return location.assign("/");
     } catch (err: any) {
       setRes(err.message);
     }
   };
 
-
   return (
     <div>
-      <pre>
-        <code>{paste}</code>
-      </pre>
-      <hr />
-      <h3>edit</h3>
-      title: {Title}
-      <br />
-      description: {Description}
-      <br />
-      language: {Language}
-      <br />
-      content: {Content}
-      <br />
-      <button onClick={edit}>Update</button>
-      <hr />
-      <button onClick={deletePaste}>delete</button>
-      <hr />
-      {res}
+      <div className="flex justify-center mt-6">
+        <div className="w-full max-w-6xl">
+          <div className="rounded-b-lg bg-gray-800 ">
+            <pre className="scrollbar-none m-0 p-0">
+              <code className="inline-block p-4 scrolling-touch whitespace-pre-wrap">
+                {paste}
+              </code>
+            </pre>
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-center">
+        <div className="w-full max-w-xl">
+          <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Title
+              </label>
+              {Title}
+            </div>
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Description
+              </label>
+              {Description}
+            </div>
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Language
+              </label>
+              {Language}
+            </div>
+            <div className="mb-6">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Content
+              </label>
+              {Content}
+            </div>
+            <div className="flex items-center justify-between">
+              <button
+                onClick={edit}
+                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="button"
+              >
+                Update
+              </button>
+              <button
+                onClick={deletePaste}
+                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="button"
+              >
+                Delete
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div className="rounded-b-lg bg-gray-800 ">
+        <pre className="scrollbar-none m-0 p-0 language-html">
+          <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+            {res}
+          </code>
+        </pre>
+      </div>
     </div>
   );
 }

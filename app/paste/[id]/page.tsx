@@ -384,24 +384,14 @@ export default function Login({ params }: { params: { id: string } }) {
   };
 
   useEffect(() => {
-    getPaste().then((p) => {
-      console.log(p)
+    getPaste().then((p: any) => {
       const bruh = {
         ...p,
         html: Prism.highlight(p.content, Prism.languages[p.language], p.language)
       }
       setPaste(bruh)
-      console.log(bruh)
     })
   }, []);
-
-  useEffect(() => {
-    console.log('paste effect', console.log(paste))
-    const highlight = async () => {
-      await Prism.highlightAll(); // <--- prepare Prism 
-    };
-    highlight();
-  }, [paste])
 
   if (paste?.status === 200)
     return (

@@ -355,7 +355,7 @@ export default function Login({ params }: { params: { id: string } }) {
       const { title, description, language, content } = await response.json();
 
       return {
-        title, description, language, content
+        title, description, language, content, status: response.status
       };
     } catch (err: any) {
       setPaste(err.message);
@@ -403,66 +403,79 @@ export default function Login({ params }: { params: { id: string } }) {
     highlight();
   }, [paste])
 
-  return (
-    <div>
-      <div className="flex justify-center mt-6">
-        <div className="w-full max-w-6xl">
-          <div className="rounded-b-lg bg-gray-800 p-4">
-            <h2 className="text-4xl font-extrabold dark:text-white">{paste?.title}</h2>
-            <p className="my-4 text-lg text-gray-500">{paste?.description}</p>
-            <pre className={`scrollbar-none m-0 p-0 language-${paste?.language}`}>
-              <div className="inline-block p-4 scrolling-touch whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: paste?.html }}>
-              </div>
-            </pre>
+  if (paste?.status === 200)
+    return (
+      <div>
+        <div className="flex justify-center mt-6">
+          <div className="w-full max-w-6xl">
+            <div className="rounded-b-lg bg-gray-800 p-4">
+              <h2 className="text-4xl font-extrabold dark:text-white">{paste?.title}</h2>
+              <p className="my-4 font-bold text-lg text-gray-500">{paste?.description}</p>
+              <p className="my-4 text-lg text-gray-500">{paste?.language}</p>
+              <pre className={`scrollbar-none m-0 p-0 language-${paste?.language}`}>
+                <div className="inline-block p-4 scrolling-touch whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: paste?.html }}>
+                </div>
+              </pre>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex justify-center">
-        <div className="w-full max-w-xl">
-          <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
-                Title
-              </label>
-              {Title}
-            </div>
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
-                Description
-              </label>
-              {Description}
-            </div>
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
-                Language
-              </label>
-              {Language}
-            </div>
-            <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
-                Content
-              </label>
-              {Content}
-            </div>
-            <div className="flex items-center justify-between">
-              <button
-                onClick={edit}
-                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                type="button"
-              >
-                Update
-              </button>
-              <button
-                onClick={deletePaste}
-                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                type="button"
-              >
-                Delete
-              </button>
-            </div>
-          </form>
+        <div className="flex justify-center">
+          <div className="w-full max-w-xl">
+            <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Title
+                </label>
+                {Title}
+              </div>
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Description
+                </label>
+                {Description}
+              </div>
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Language
+                </label>
+                {Language}
+              </div>
+              <div className="mb-6">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Content
+                </label>
+                {Content}
+              </div>
+              <div className="flex items-center justify-between">
+                <button
+                  onClick={edit}
+                  className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                  type="button"
+                >
+                  Update
+                </button>
+                <button
+                  onClick={deletePaste}
+                  className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                  type="button"
+                >
+                  Delete
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div className="rounded-b-lg bg-gray-800 ">
+          <pre className="scrollbar-none m-0 p-0 language-html">
+            <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+              {res}
+            </code>
+          </pre>
         </div>
       </div>
+    );
+  else {
+    return (
       <div className="rounded-b-lg bg-gray-800 ">
         <pre className="scrollbar-none m-0 p-0 language-html">
           <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
@@ -470,6 +483,6 @@ export default function Login({ params }: { params: { id: string } }) {
           </code>
         </pre>
       </div>
-    </div>
-  );
+    )
+  }
 }

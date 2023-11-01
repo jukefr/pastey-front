@@ -5,6 +5,7 @@ next.js frontend for pastey service
 
 A deployed version is on https://pastey-front.paas.juke.fr
 
+The backend is here https://codeberg.org/juke/pastey
 
 ## Development
 

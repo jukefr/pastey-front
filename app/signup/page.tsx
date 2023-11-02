@@ -22,7 +22,7 @@ export default function Signup() {
         }),
       });
 
-      if (response.status !== 201) return setRes(await response.text());
+      if (![200, 201].includes(response.status)) return setRes(await response.text());
 
       const { access_token } = await response.json();
       localStorage.setItem("access_token", access_token);

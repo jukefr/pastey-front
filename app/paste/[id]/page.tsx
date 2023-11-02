@@ -398,7 +398,7 @@ export default function Login({ params }: { params: { id: string } }) {
       <div>
         <div className="flex justify-center mt-6">
           <div className="w-full max-w-6xl">
-            <div className="rounded-b-lg bg-gray-800 p-4">
+            <div className="rounded-b-lg bg-white dark:bg-gray-900 p-4">
               <h2 className="text-4xl font-extrabold dark:text-white">{paste?.title}</h2>
               <p className="my-4 font-bold text-lg text-gray-500">{paste?.description}</p>
               <p className="my-4 text-lg text-gray-500">{paste?.language}</p>
@@ -411,27 +411,27 @@ export default function Login({ params }: { params: { id: string } }) {
         </div>
         <div className="flex justify-center">
           <div className="w-full max-w-xl">
-            <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            <form className="bg-white dark:bg-gray-900 shadow-md rounded px-8 pt-6 pb-8 mb-4 mt-4">
               <div className="mb-4">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
+                <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                   Title
                 </label>
                 {Title}
               </div>
               <div className="mb-4">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
+                <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                   Description
                 </label>
                 {Description}
               </div>
               <div className="mb-4">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
+                <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                   Language
                 </label>
                 {Language}
               </div>
               <div className="mb-6">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
+                <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                   Content
                 </label>
                 {Content}
@@ -446,7 +446,7 @@ export default function Login({ params }: { params: { id: string } }) {
                 </button>
                 <button
                   onClick={deletePaste}
-                  className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                  className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                   type="button"
                 >
                   Delete
@@ -456,8 +456,8 @@ export default function Login({ params }: { params: { id: string } }) {
           </div>
         </div>
         <div className="rounded-b-lg bg-gray-800 ">
-          <pre className="scrollbar-none m-0 p-0 language-html">
-            <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+          <pre className="scrollbar-none m-0 p-0 ">
+            <code className="inline-block text-white p-4 scrolling-touch !whitespace-pre-wrap">
               {res}
             </code>
           </pre>
@@ -467,8 +467,8 @@ export default function Login({ params }: { params: { id: string } }) {
   else {
     return (
       <div className="rounded-b-lg bg-gray-800 ">
-        <pre className="scrollbar-none m-0 p-0 language-html">
-          <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+        <pre className="scrollbar-none m-0 p-0 ">
+          <code className="inline-block text-white p-4 scrolling-touch !whitespace-pre-wrap">
             {res}
           </code>
         </pre>

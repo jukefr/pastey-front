@@ -44,27 +44,27 @@ export default function Home() {
     <div>
       <div className="flex justify-center">
         <div className="w-full max-w-xl">
-          <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+          <form className="bg-white dark:bg-gray-900 shadow-md rounded px-8 pt-6 pb-8 mb-4 mt-4">
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+              <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                 Title
               </label>
               {Title}
             </div>
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+              <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                 Description
               </label>
               {Description}
             </div>
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+              <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                 Language
               </label>
               {Language}
             </div>
             <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+              <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                 Content
               </label>
               {Content}
@@ -82,8 +82,8 @@ export default function Home() {
         </div>
       </div>
       <div className="rounded-b-lg bg-gray-800 ">
-        <pre className="scrollbar-none m-0 p-0 language-html">
-          <code className="inline-block p-4 scrolling-touch language-html whitespace-pre-wrap">
+        <pre className="scrollbar-none m-0 p-0 ">
+          <code className="inline-block text-white p-4 scrolling-touch !whitespace-pre-wrap">
             {res}
           </code>
         </pre>

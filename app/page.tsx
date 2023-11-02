@@ -42,7 +42,7 @@ export default function Home() {
     <div>
       <div className="flex justify-center">
         <div className="w-full max-w-xl">
-          <form className="bg-white dark:bg-gray-900 shadow-md rounded px-8 pt-6 pb-8 mb-4 mt-4">
+          <div className="bg-white dark:bg-gray-900 shadow-md rounded px-8 pt-6 pb-8 mb-4 mt-4">
             <div className="mb-4">
               <label className="block text-gray-700 dark:text-white text-sm font-bold mb-2">
                 Title
@@ -76,7 +76,7 @@ export default function Home() {
                 Create
               </button>
             </div>
-          </form>
+          </div>
         </div>
       </div>
       <div className="rounded-b-lg bg-gray-800 ">
